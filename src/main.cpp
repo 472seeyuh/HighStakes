@@ -118,9 +118,14 @@ void opcontrol() {
 
   chassis.drive_brake_set(driver_preference_brake);
 
-  bool intake_forward_set = true, intake_forward_can_toggle = true;
-  bool intake_backward_set = true, intake_backward_can_toggle = true;
-  bool clamp_set = false, clamp_can_toggle = true;
+  bool intake_forward_set = true;
+  bool intake_forward_can_toggle = true;
+
+  bool intake_backward_set = true;
+  bool intake_backward_can_toggle = true;
+
+  bool clamp_set = false;
+  bool clamp_can_toggle = true;
 
   while (true) {
     double fwd = master.get_analog(ANALOG_LEFT_Y);
