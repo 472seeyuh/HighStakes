@@ -6,15 +6,16 @@ using namespace pros;
 // motors, sensors, etc. should go here.
 
 // drivetrain motors
-inline Motor LDA(1), LDB(-2), LDC(3);
-inline Motor RDA(-4), RDB(5), RDC(-6);
+inline Motor LDA(-16), LDB(-15), LDC(-14);
+inline Motor RDA(13), RDB(12), RDC(-11);
 
 // intake motors
-inline Motor intake_top(7), intake_bottom(8);
-inline MotorGroup intake({7, 8}); // for some reason pros makes it so you define a motor group with ports, not with motor variables
+inline Motor intake_top(2), intake_bottom(1);
+inline MotorGroup intake({2, 1}); // for some reason pros makes it so you define a motor group with ports, not with motor variables
 
 const int deadzone = 10;
 
 inline Imu inertial(21);
 
-inline adi::DigitalOut clamp1('A'), clamp2('B');
+inline adi::DigitalOut clamp1('H');
+inline adi::DigitalOut intake_rise('C');

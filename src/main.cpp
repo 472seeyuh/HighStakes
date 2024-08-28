@@ -127,6 +127,9 @@ void opcontrol() {
   bool clamp_set = false;
   bool clamp_can_toggle = true;
 
+  bool intake_rise = false;
+  bool intake_can_rise = true;
+
   while (true) {
     double fwd = master.get_analog(ANALOG_LEFT_Y);
     double turn = master.get_analog(ANALOG_RIGHT_X);
@@ -172,10 +175,11 @@ void opcontrol() {
     if (master.get_digital(DIGITAL_R1) && clamp_can_toggle) {
       clamp_set = !clamp_set;
       clamp1.set_value(clamp_set);
-      clamp2.set_value(clamp_set);
       clamp_can_toggle = false;
     }
     if (!master.get_digital(DIGITAL_R1)) clamp_can_toggle = true;
+
+    // 
 
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
