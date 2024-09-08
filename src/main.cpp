@@ -8,8 +8,8 @@
 // Chassis constructor
 ez::Drive chassis(
     // These are your drive motors, the first motor is used for sensing!
-    {1, -2, 3},     // Left Chassis Ports (negative port will reverse it!)
-    {-4, 5, -6},  // Right Chassis Ports (negative port will reverse it!)
+    {-16, -15, -14},     // Left Chassis Ports (negative port will reverse it!)
+    {13, 12, -11},  // Right Chassis Ports (negative port will reverse it!)
 
     7,      // IMU Port
     3.25,  // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
@@ -127,12 +127,16 @@ void opcontrol() {
   bool clamp_set = false;
   bool clamp_can_toggle = true;
 
-  bool intake_rise = false;
-  bool intake_can_rise = true;
+  bool intake_rise_set = false;
+  bool intake_rise_can_toggle = true;
+
+  bool distance_sensor_toggle = false;
+  bool distance_sensor_can_toggle = true;
 
   while (true) {
     double fwd = master.get_analog(ANALOG_LEFT_Y);
     double turn = master.get_analog(ANALOG_RIGHT_X);
+    // double turn = pow(master.get_analog(ANALOG_RIGHT_X), 3.0) / 10000.0;
     if (fabs(fwd) > deadzone || fabs(turn) > deadzone) {
       LDA.move(fwd + turn);
       RDA.move(fwd - turn);
@@ -149,8 +153,8 @@ void opcontrol() {
       RDC.brake();
     }
 
-    // L1 to stop/spin intake forward
-    if (master.get_digital(DIGITAL_L1) && intake_forward_can_toggle) {
+    // L2 to stop/spin intake forward
+    if (master.get_digital(DIGITAL_L2) && intake_forward_can_toggle) {
       if (intake_forward_set) 
         intake.move(127);
       else 
@@ -158,10 +162,10 @@ void opcontrol() {
       intake_forward_set = !intake_forward_set;
       intake_forward_can_toggle = false;
     }
-    if (!master.get_digital(DIGITAL_L1)) intake_forward_can_toggle = true;
+    if (!master.get_digital(DIGITAL_L2)) intake_forward_can_toggle = true;
 
-    // L2 to stop/spin intake backward
-    if (master.get_digital(DIGITAL_L2) && intake_backward_can_toggle) {
+    // L1 to stop/spin intake backward
+    if (master.get_digital(DIGITAL_L1) && intake_backward_can_toggle) {
       if (intake_backward_set) 
         intake.move(-127);
       else 
@@ -169,9 +173,9 @@ void opcontrol() {
       intake_backward_set = !intake_backward_set;
       intake_backward_can_toggle = false;
     }
-    if (!master.get_digital(DIGITAL_L2)) intake_backward_can_toggle = true;
+    if (!master.get_digital(DIGITAL_L1)) intake_backward_can_toggle = true;
 
-    // R1 to toggle the mogoal clamp
+    // R1 to toggle the clamp
     if (master.get_digital(DIGITAL_R1) && clamp_can_toggle) {
       clamp_set = !clamp_set;
       clamp1.set_value(clamp_set);
@@ -179,7 +183,22 @@ void opcontrol() {
     }
     if (!master.get_digital(DIGITAL_R1)) clamp_can_toggle = true;
 
-    // 
+    // R2 to toggle intake rise
+    if (master.get_digital(DIGITAL_R2) && intake_rise_can_toggle) {
+      intake_rise_set = !intake_rise_set;
+      intake_rise.set_value(intake_rise_set);
+      intake_rise_can_toggle = false;
+    }
+    if (!master.get_digital(DIGITAL_R2)) intake_rise_can_toggle = true;
+
+    // toggle distance sensor
+    if (master.get_digital(DIGITAL_A) && distance_sensor_can_toggle) distance_sensor_toggle = !distance_sensor_toggle;
+
+    if (distance_sensor_toggle) {
+      intake_bottom.move(127);
+      if (distance_sensor.get() <= 75) intake_top.move(127);
+      else intake_top.brake();
+    }
 
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }

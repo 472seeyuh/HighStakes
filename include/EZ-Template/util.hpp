@@ -6,7 +6,10 @@ file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 #pragma once
 
-#include <bits/stdc++.h>
+// #include <bits/stdc++.h>
+#include <iostream>
+#include <string.h>
+#include <fstream>
 #include <stdio.h>
 #include <string.h>
 
