@@ -126,6 +126,10 @@ void opcontrol() {
 
   bool distance_sensor_toggle = false;
   bool distance_sensor_can_toggle = true;
+  int distance_sensor_increment = 100;
+
+  bool sorter_set = false; // false to sort blue, vice versa
+  bool sorter_can_toggle = true;
 
   while (true) {
     double fwd = master.get_analog(ANALOG_LEFT_Y);
@@ -147,17 +151,7 @@ void opcontrol() {
       RDC.brake();
     }
 
-    // L2 to stop/spin intake forward
-    if (master.get_digital(DIGITAL_L2) && intake_forward_can_toggle) {
-      if (intake_forward_set) 
-        intake.move(127);
-      else 
-        intake.brake();
-      intake_forward_set = !intake_forward_set;
-      intake_forward_can_toggle = false;
-    }
-    if (!master.get_digital(DIGITAL_L2)) intake_forward_can_toggle = true;
-
+    // Taken: L1, L2, R1, R2, A, B
     // L1 to stop/spin intake backward
     if (master.get_digital(DIGITAL_L1) && intake_backward_can_toggle) {
       if (intake_backward_set) 
@@ -168,6 +162,17 @@ void opcontrol() {
       intake_backward_can_toggle = false;
     }
     if (!master.get_digital(DIGITAL_L1)) intake_backward_can_toggle = true;
+
+    // L2 to stop/spin intake forward
+    if (master.get_digital(DIGITAL_L2) && intake_forward_can_toggle) {
+      if (intake_forward_set) 
+        intake.move(127);
+      else 
+        intake.brake();
+      intake_forward_set = !intake_forward_set;
+      intake_forward_can_toggle = false;
+    }
+    if (!master.get_digital(DIGITAL_L2)) intake_forward_can_toggle = true;
 
     // R1 to toggle the clamp
     if (master.get_digital(DIGITAL_R1) && clamp_can_toggle) {
@@ -185,14 +190,43 @@ void opcontrol() {
     }
     if (!master.get_digital(DIGITAL_R2)) intake_rise_can_toggle = true;
 
-    // toggle distance sensor
-    if (master.get_digital(DIGITAL_A) && distance_sensor_can_toggle) distance_sensor_toggle = !distance_sensor_toggle;
-
-    if (distance_sensor_toggle) {
-      intake_bottom.move(127);
-      if (distance_sensor.get() <= 75) intake_top.move(127);
-      else intake_top.brake();
+    // A to toggle distance sensor
+    if (master.get_digital(DIGITAL_A) && distance_sensor_can_toggle) {
+      distance_sensor_toggle = !distance_sensor_toggle;
+      distance_sensor_can_toggle = false;
     }
+    if (distance_sensor_toggle) {
+      intake_bottom.move(-127);
+      if (distance_sensor.get() <= 35) { // if it detects a bagel
+        distance_sensor_increment = 0;
+        intake_top.move(-127);
+      } else { // if it doesnt detect it anymore
+        if (distance_sensor_increment >= 0) {
+          intake_top.move(0);
+        } else {
+          intake_top.move(-127);
+          distance_sensor_increment++;
+        }
+      }
+      intake_bottom;
+    }
+    if (!master.get_digital(DIGITAL_A)) distance_sensor_can_toggle = true;
+
+    // TODO code the sorter
+    // up to toggle intake sorter for red
+    if (master.get_digital(DIGITAL_UP) && sorter_can_toggle) {
+      sorter_set = true;
+      sorter_can_toggle = false;
+    } else if (master.get_digital(DIGITAL_DOWN) && sorter_can_toggle) {
+      sorter_set = false;
+      sorter_can_toggle = false;
+    }
+    if (!master.get_digital(DIGITAL_DOWN)) sorter_can_toggle = true;
+
+    // c::optical_rgb_s_t color = optical_sensor.get_rgb();
+    // if (color.blue > 200) {
+    //   sorter.set_value(true);
+    // }
 
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }

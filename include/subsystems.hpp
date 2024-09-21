@@ -16,10 +16,10 @@ inline MotorGroup intake({-2, 1}); // for some reason pros makes it so you defin
 // deadzone of joystick
 const double deadzone = 15.0;
 
-inline Imu inertial(21);
-
 inline ADIDigitalOut clamp1('H');
 inline ADIDigitalOut intake_rise('G');
 inline ADIDigitalOut sorter('A');
 
-inline Distance distance_sensor(20);
+inline Imu inertial(21);
+inline Distance distance_sensor(18);
+inline Optical optical_sensor(19);
