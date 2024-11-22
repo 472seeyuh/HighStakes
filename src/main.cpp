@@ -8,12 +8,12 @@
 // Chassis constructor
 ez::Drive chassis(
     // These are your drive motors, the first motor is used for sensing!
-    {-16, -15, -14},     // Left Chassis Ports (negative port will reverse it!)
-    {13, 12, -11},  // Right Chassis Ports (negative port will reverse it!)
+    {-3, -2, -1},     // Left Chassis Ports (negative port will reverse it!)
+    {6, 8, 9},  // Right Chassis Ports (negative port will reverse it!)
 
-    7,      // IMU Port
+    20,      // IMU Port
     3.25,  // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
-    360);   // Wheel RPM
+    450);   // Wheel RPM
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
@@ -41,8 +41,10 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
-      Auton("Solo AWP Red\n\nScore 3 rings on 2 mobile goals and touch ladder", solo_awp_red),
-      Auton("Solo AWP Blue\n\nScore 3 rings on 2 mobile goals and touch ladder", solo_awp_blue)
+      Auton("Red Right\nScore preload and one more red ring", red_right),
+      Auton("Red Left\nScore preload and three more red rings", red_left),
+      Auton("Blue Right\nScore preload and three more blue rings", blue_right),
+      Auton("Blue Left\nScore preload and one more blue ring" , blue_left)
   });
 
   // Initialize chassis and auton selector
@@ -85,11 +87,6 @@ void competition_initialize() {
  * from where it left off.
  */
 void autonomous() {
-  chassis.pid_targets_reset();                // Resets PID targets to 0
-  chassis.drive_imu_reset();                  // Reset gyro position to 0
-  chassis.drive_sensor_reset();               // Reset drive sensors to 0
-  chassis.drive_brake_set(MOTOR_BRAKE_HOLD);  // Set motors to hold.  This helps autonomous consistency
-
   ez::as::auton_selector.selected_auton_call();  // Calls selected auton from autonomous selector
 }
 
@@ -108,7 +105,7 @@ void autonomous() {
  */
 void opcontrol() {
   // This is preference to what you like to drive on
-  pros::motor_brake_mode_e_t driver_preference_brake = MOTOR_BRAKE_BRAKE;
+  pros::motor_brake_mode_e_t driver_preference_brake = MOTOR_BRAKE_HOLD;
 
   chassis.drive_brake_set(driver_preference_brake);
 
@@ -121,11 +118,18 @@ void opcontrol() {
   bool clamp_set = false;
   bool clamp_can_toggle = true;
 
+  bool wall_stake_set = false;
+  bool wall_stake_can_toggle = true;
+
+  bool redirect_set = true;
+  bool redirect_can_toggle = true;
+
   bool intake_rise_set = false;
   bool intake_rise_can_toggle = true;
 
   bool distance_sensor_toggle = false;
   bool distance_sensor_can_toggle = true;
+  bool set_to_false = false;
   int distance_sensor_increment = 100;
 
   bool sorter_set = false; // false to sort blue, vice versa
@@ -152,7 +156,7 @@ void opcontrol() {
     }
 
     // Taken: L1, L2, R1, R2, A, B
-    // L1 to stop/spin intake backward
+    // -------------------- L1 to stop/spin intake backward --------------------
     if (master.get_digital(DIGITAL_L1) && intake_backward_can_toggle) {
       if (intake_backward_set) 
         intake.move(-127);
@@ -163,7 +167,7 @@ void opcontrol() {
     }
     if (!master.get_digital(DIGITAL_L1)) intake_backward_can_toggle = true;
 
-    // L2 to stop/spin intake forward
+    // -------------------- L2 to stop/spin intake forward --------------------
     if (master.get_digital(DIGITAL_L2) && intake_forward_can_toggle) {
       if (intake_forward_set) 
         intake.move(127);
@@ -174,7 +178,7 @@ void opcontrol() {
     }
     if (!master.get_digital(DIGITAL_L2)) intake_forward_can_toggle = true;
 
-    // R1 to toggle the clamp
+    // -------------------- R1 to toggle the clamp --------------------
     if (master.get_digital(DIGITAL_R1) && clamp_can_toggle) {
       clamp_set = !clamp_set;
       clamp1.set_value(clamp_set);
@@ -182,46 +186,67 @@ void opcontrol() {
     }
     if (!master.get_digital(DIGITAL_R1)) clamp_can_toggle = true;
 
-    // R2 to toggle intake rise
-    if (master.get_digital(DIGITAL_R2) && intake_rise_can_toggle) {
-      intake_rise_set = !intake_rise_set;
-      intake_rise.set_value(intake_rise_set);
-      intake_rise_can_toggle = false;
+    // -------------------- R2 to toggle the wall stake mech --------------------
+    if (master.get_digital(DIGITAL_R2) && wall_stake_can_toggle) {
+      wall_stake_set = !wall_stake_set;
+      wall_stake_mech.set_value(wall_stake_set);
+      wall_stake_can_toggle = false;
     }
-    if (!master.get_digital(DIGITAL_R2)) intake_rise_can_toggle = true;
+    if (!master.get_digital(DIGITAL_R2)) wall_stake_can_toggle = true;
 
-    // A to toggle distance sensor
-    if (master.get_digital(DIGITAL_A) && distance_sensor_can_toggle) {
-      distance_sensor_toggle = !distance_sensor_toggle;
-      distance_sensor_can_toggle = false;
+    // -------------------- A to toggle redirect --------------------
+    if (master.get_digital(DIGITAL_A) && redirect_can_toggle) {
+      if (redirect_set) {
+        intake_bottom.move(-127);
+        intake_top.move(75);
+      } else intake.brake();
+      redirect_set = !redirect_set;
+      redirect_can_toggle = false;
     }
-    if (distance_sensor_toggle) {
-      intake_bottom.move(-127);
-      if (distance_sensor.get() <= 35) { // if it detects a bagel
-        distance_sensor_increment = 0;
-        intake_top.move(-127);
-      } else { // if it doesnt detect it anymore
-        if (distance_sensor_increment >= 0) {
-          intake_top.move(0);
-        } else {
-          intake_top.move(-127);
-          distance_sensor_increment++;
-        }
-      }
-      intake_bottom;
-    }
-    if (!master.get_digital(DIGITAL_A)) distance_sensor_can_toggle = true;
+    if (!master.get_digital(DIGITAL_A)) redirect_can_toggle = true;
 
-    // TODO code the sorter
-    // up to toggle intake sorter for red
-    if (master.get_digital(DIGITAL_UP) && sorter_can_toggle) {
-      sorter_set = true;
-      sorter_can_toggle = false;
-    } else if (master.get_digital(DIGITAL_DOWN) && sorter_can_toggle) {
-      sorter_set = false;
-      sorter_can_toggle = false;
+    if (master.get_digital(DIGITAL_B)) {
+      autonomous();
     }
-    if (!master.get_digital(DIGITAL_DOWN)) sorter_can_toggle = true;
+
+    // // -------------------- R2 to toggle intake rise --------------------
+    // if (master.get_digital(DIGITAL_R2) && intake_rise_can_toggle) {
+    //   intake_rise_set = !intake_rise_set;
+    //   intake_rise.set_value(intake_rise_set);
+    //   intake_rise_can_toggle = false;
+    // }
+    // if (!master.get_digital(DIGITAL_R2)) intake_rise_can_toggle = true;
+
+    // // -------------------- A to toggle distance sensor --------------------
+    // if (master.get_digital(DIGITAL_A) && distance_sensor_can_toggle) {
+    //   distance_sensor_toggle = !distance_sensor_toggle;
+    //   distance_sensor_can_toggle = false;
+    //   if (distance_sensor_toggle) set_to_false = true;
+    // }
+    // if (distance_sensor_toggle) {
+    //   intake_bottom.move(-127);
+    //   if (distance_sensor.get() <= 35) { // if it detects a bagel
+    //     distance_sensor_increment = 0;
+    //     intake_top.move(-127);
+    //   } else intake_top.move(0); // if it doesnt detect it anymore
+    // }
+    // if (!master.get_digital(DIGITAL_A)) distance_sensor_can_toggle = true;
+
+    // if (!distance_sensor_toggle && set_to_false) {
+    //   intake.move(0);
+    //   set_to_false = false;
+    // }
+
+    // // TODO code the sorter
+    // // -------------------- up to toggle intake sorter for red --------------------
+    // if (master.get_digital(DIGITAL_UP) && sorter_can_toggle) {
+    //   sorter_set = true;
+    //   sorter_can_toggle = false;
+    // } else if (master.get_digital(DIGITAL_DOWN) && sorter_can_toggle) {
+    //   sorter_set = false;
+    //   sorter_can_toggle = false;
+    // }
+    // if (!master.get_digital(DIGITAL_DOWN)) sorter_can_toggle = true;
 
     // c::optical_rgb_s_t color = optical_sensor.get_rgb();
     // if (color.blue > 200) {

@@ -19,8 +19,8 @@ void default_constants() {
   // chassis.pid_turn_constants_set(3, 0.05, 20, 15);
   // chassis.pid_swing_constants_set(6, 0, 65);
   chassis.pid_heading_constants_set(11, 0, 20);
-  chassis.pid_drive_constants_set(20, 0, 100);
-  chassis.pid_turn_constants_set(3, 0.05, 20, 15);
+  chassis.pid_drive_constants_set(35, 0, 100);
+  chassis.pid_turn_constants_set(3, 0, 25, 10);
   chassis.pid_swing_constants_set(6, 0, 65);
 
   // chassis.pid_turn_exit_condition_set(80_ms, 3_deg, 250_ms, 7_deg, 500_ms, 500_ms);
@@ -44,19 +44,120 @@ void presets() {
   chassis.drive_sensor_reset(); // Reset drive sensors to 0
   chassis.drive_brake_set(MOTOR_BRAKE_HOLD); // Set motors to hold. This helps autonomous consistency
 }
-void solo_awp_red() {
-  presets();
 
-  // rush middle mogoal
-  // get the mogoal, score preload
-  // turn and score the adjacent ring
-  // unclamp and go to next mogoal
-  // score ring next to tower
-  // turn, unclamp, touch tower
+// drive for distance (inches) at speed (0 to 127). speed defualted to 127
+void drive_for(double distance, int speed = 127) {
+  chassis.pid_drive_set(distance, speed);
+  chassis.pid_wait();
 }
 
-void solo_awp_blue() {
+// turn to angle (degrees) at speed (0 to 127). speed defaulted to 127
+void turn_to(double angle, int speed = 127) {
+  chassis.pid_turn_set(angle, speed);
+  chassis.pid_wait();
+}
+
+// set inertial heading to 0, run turn_to() function
+void turn_for(double angle, int speed) {
+  chassis.drive_imu_reset();
+  turn_to(angle, speed);
+}
+
+void red_right() {
   presets();
-  
-  // basically the same thing as solo awp red but we need to sort out red rings
+  default_constants();
+
+  clamp1.set_value(true);
+  drive_for(-28, 100);
+  drive_for(-14, 30);
+  clamp1.set_value(false);
+  intake.move(-127);
+  delay(750);
+
+  turn_to(-90, 110);
+  drive_for(30, 127);
+  turn_to(90, 110);
+  drive_for(49, 127);
+  delay(1500);
+  intake.move(0);
+}
+
+void red_left() {
+  presets();
+  default_constants();
+
+  clamp1.set_value(true);
+  drive_for(-28, 100);
+  drive_for(-8, 30);
+  clamp1.set_value(false);
+  intake.move(-127);
+  delay(750);
+
+  turn_to(95, 115);
+  drive_for(26, 100);
+  turn_to(165, 115);
+
+  drive_for(16, 127);
+  delay(400);
+  drive_for(-17, 127);
+  turn_to(190, 115);
+  drive_for(19, 127);
+  delay(400);
+
+  turn_to(180, 90);
+  drive_for(-17, 127);
+  turn_to(270, 115);
+  drive_for(34, 127);
+  delay(1000);
+  intake.move(0);
+}
+
+void blue_right() {
+  presets();
+  default_constants();
+
+  clamp1.set_value(true);
+  drive_for(-28, 100);
+  drive_for(-8, 30);
+  clamp1.set_value(false);
+  intake.move(-127);
+  delay(750);
+
+  turn_to(-95, 115);
+  intake.move(-127);
+  drive_for(25, 100);
+  turn_to(-165, 115);
+
+  drive_for(16, 127);
+  delay(400);
+  drive_for(-17, 127);
+  turn_to(-190, 115);
+  drive_for(19, 127);
+  delay(400);
+
+  turn_to(-180, 90);
+  drive_for(-17, 127);
+  turn_to(-270, 115);
+  drive_for(34, 127);
+  delay(1000);
+  intake.move(0);
+}
+
+void blue_left() {
+  presets();
+  default_constants();
+
+  clamp1.set_value(true);
+  drive_for(-28, 100);
+  drive_for(-14, 30);
+  clamp1.set_value(false);
+  intake.move(-127);
+  delay(750);
+
+  turn_to(90, 110);
+  drive_for(30, 127);
+  turn_to(-90, 110);
+  drive_for(48, 127);
+  delay(1500);
+  intake.move(0);
 }

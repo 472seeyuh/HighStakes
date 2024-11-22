@@ -6,20 +6,19 @@ using namespace pros;
 // motors, sensors, etc. should go here.
 
 // drivetrain motors
-inline Motor LDA(-16), LDB(-15), LDC(-14);
-inline Motor RDA(12), RDB(11), RDC(10);
+inline Motor LDA(-3), LDB(-2), LDC(-1),
+             RDA(6), RDB(8), RDC(9);
 
 // intake motors
-inline Motor intake_top(-2), intake_bottom(1);
-inline MotorGroup intake({-2, 1}); // for some reason pros makes it so you define a motor group with ports, not with motor variables
+inline Motor intake_top(-4), intake_bottom(10);
+inline MotorGroup intake({-4, 10}); // for some reason pros makes it so you define a motor group with ports, not with motor variables
 
 // deadzone of joystick
 const double deadzone = 15.0;
 
-inline ADIDigitalOut clamp1('H');
-inline ADIDigitalOut intake_rise('G');
-inline ADIDigitalOut sorter('A');
+inline ADIDigitalOut clamp1('A');
+inline ADIDigitalOut wall_stake_mech('B');
 
-inline Imu inertial(21);
+inline Imu inertial(20);
 inline Distance distance_sensor(18);
 inline Optical optical_sensor(19);
