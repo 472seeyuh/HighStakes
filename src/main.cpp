@@ -315,18 +315,18 @@ void opcontrol() {
     // }
     // if (!master.get_digital(DIGITAL_DOWN)) sorter_can_toggle = true;
 
-    c::optical_rgb_s_t color = optical.get_rgb();
-    if (blue_sort && color.blue > 200) {
-      pre_sort_wait++;
-      if (pre_sort_wait > 5) {
-        intake.move(0);
-        sort_wait++;
-      }
-    }
+    // c::optical_rgb_s_t color = optical.get_rgb();
+    // if (blue_sort && color.blue > 200) {
+    //   pre_sort_wait++;
+    //   if (pre_sort_wait > 5) {
+    //     intake.move(0);
+    //     sort_wait++;
+    //   }
+    // }
 
-    if (master.get_digital(DIGITAL_DOWN)) {
-      autonomous();
-    }
+    // if (master.get_digital(DIGITAL_DOWN)) {
+    //   autonomous();
+    // }
 
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
