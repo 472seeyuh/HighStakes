@@ -8,10 +8,10 @@
 // Chassis constructor
 ez::Drive chassis(
     // These are your drive motors, the first motor is used for sensing!
-    {-3, -2, -1},     // Left Chassis Ports (negative port will reverse it!)
-    {6, 8, 9},  // Right Chassis Ports (negative port will reverse it!)
+    {-20, -19, -18},     // Left Chassis Ports (negative port will reverse it!)
+    {8, 9, 10},  // Right Chassis Ports (negative port will reverse it!)
 
-    20,      // IMU Port
+    4,      // IMU Port
     3.25,  // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
     450);   // Wheel RPM
 
@@ -25,7 +25,7 @@ void initialize() {
   // Print our branding over your terminal :D
   ez::ez_template_print();
 
-  pros::delay(500);  // Stop the user from doing anything while legacy ports configure
+  // pros::delay(500);  // Stop the user from doing anything while legacy ports configure
 
   // Configure your chassis controls
   chassis.opcontrol_curve_buttons_toggle(true);  // Enables modifying the controller curve with buttons on the joysticks
@@ -41,10 +41,10 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
-      Auton("Red Right\nScore preload and one more red ring", red_right),
-      Auton("Red Left\nScore preload and three more red rings", red_left),
-      Auton("Blue Right\nScore preload and three more blue rings", blue_right),
-      Auton("Blue Left\nScore preload and one more blue ring" , blue_left)
+      Auton("\n\nRed Right\n\nScore preload and one more red ring", red_right),
+      Auton("\n\nRed Left\n\nScore preload and three more red rings", red_left),
+      Auton("\n\nBlue Right\n\nScore preload and three more blue rings", blue_right),
+      Auton("\n\nBlue Left\n\nScore preload and one more blue ring" , blue_left)
   });
 
   // Initialize chassis and auton selector
@@ -87,6 +87,33 @@ void competition_initialize() {
  * from where it left off.
  */
 void autonomous() {
+  // presets();
+  // default_constants();
+
+  // clamp1.set_value(true);
+  // drive_for(-25, 100);
+  // drive_for(-10, 30);
+  // clamp1.set_value(false);
+  // delay(350);
+  // intake.move(-127);
+  // delay(750);
+  // intake.move(0);
+
+  // turn_to(135, 100);
+  // intake.move(-127);
+  // drive_for(15, 90);
+  // // chassis.pid_swing_set(ez::RIGHT_SWING, 90, 70, 50);
+  // // chassis.pid_wait();
+  // turn_to(92.5, 90);
+  // drive_for(19, 35);
+  // delay(500);
+  // turn_to(-20, 80);
+  // drive_for(24, 110);
+  // delay(750);
+  // turn_to(-100, 120);
+  // drive_for(28, 127);
+  // drive_for(12, 50);
+  // intake.move(0);
   ez::as::auton_selector.selected_auton_call();  // Calls selected auton from autonomous selector
 }
 
@@ -105,9 +132,16 @@ void autonomous() {
  */
 void opcontrol() {
   // This is preference to what you like to drive on
-  pros::motor_brake_mode_e_t driver_preference_brake = MOTOR_BRAKE_HOLD;
+  pros::motor_brake_mode_e_t driver_preference_brake = MOTOR_BRAKE_COAST;
 
   chassis.drive_brake_set(driver_preference_brake);
+  intake.set_brake_mode(MOTOR_BRAKE_COAST);
+  LDA.set_brake_mode(MOTOR_BRAKE_COAST);
+  LDB.set_brake_mode(MOTOR_BRAKE_COAST);
+  LDC.set_brake_mode(MOTOR_BRAKE_COAST);
+  RDA.set_brake_mode(MOTOR_BRAKE_COAST);
+  RDB.set_brake_mode(MOTOR_BRAKE_COAST);
+  RDC.set_brake_mode(MOTOR_BRAKE_COAST);
 
   bool intake_forward_set = true;
   bool intake_forward_can_toggle = true;
@@ -120,6 +154,9 @@ void opcontrol() {
 
   bool wall_stake_set = false;
   bool wall_stake_can_toggle = true;
+
+  bool doinker_set = false;
+  bool doinker_can_toggle = true;
 
   bool redirect_set = true;
   bool redirect_can_toggle = true;
@@ -134,6 +171,17 @@ void opcontrol() {
 
   bool sorter_set = false; // false to sort blue, vice versa
   bool sorter_can_toggle = true;
+
+  double pos, error, target = 5, kP = 1.75;
+  bool move_can_toggle = true;
+  bool score_set = true;
+  bool prime_set = true;
+
+  rotation.reset_position();
+
+  bool blue_sort = true;
+  int pre_sort_wait = 0;
+  int sort_wait = 0;
 
   while (true) {
     double fwd = master.get_analog(ANALOG_LEFT_Y);
@@ -187,27 +235,46 @@ void opcontrol() {
     if (!master.get_digital(DIGITAL_R1)) clamp_can_toggle = true;
 
     // -------------------- R2 to toggle the wall stake mech --------------------
-    if (master.get_digital(DIGITAL_R2) && wall_stake_can_toggle) {
-      wall_stake_set = !wall_stake_set;
-      wall_stake_mech.set_value(wall_stake_set);
-      wall_stake_can_toggle = false;
-    }
-    if (!master.get_digital(DIGITAL_R2)) wall_stake_can_toggle = true;
+    // if (master.get_digital(DIGITAL_R2) && wall_stake_can_toggle) {
+    //   wall_stake_set = !wall_stake_set;
+    //   wall_stake_mech.set_value(wall_stake_set);
+    //   wall_stake_can_toggle = false;
+    // }
+    // if (!master.get_digital(DIGITAL_R2)) wall_stake_can_toggle = true;
 
-    // -------------------- A to toggle redirect --------------------
-    if (master.get_digital(DIGITAL_A) && redirect_can_toggle) {
-      if (redirect_set) {
-        intake_bottom.move(-127);
-        intake_top.move(75);
-      } else intake.brake();
-      redirect_set = !redirect_set;
-      redirect_can_toggle = false;
+    // -------------------- toggle lady brown positions --------------------
+    if (move_can_toggle) {
+      if (master.get_digital(DIGITAL_A)) {
+        if (prime_set) {
+          target = 32.5;
+        } else {
+          target = 5;
+        }
+        prime_set = !prime_set;
+        move_can_toggle = false;
+      } else if (master.get_digital(DIGITAL_R2)) {
+        if (score_set) {
+          target = 200;
+        } else {
+          target = 5;
+        }
+        score_set = !score_set;
+        move_can_toggle = false;
+      }
     }
-    if (!master.get_digital(DIGITAL_A)) redirect_can_toggle = true;
+    if (!master.get_digital(DIGITAL_A) && !master.get_digital(DIGITAL_R2)) move_can_toggle = true;
 
-    if (master.get_digital(DIGITAL_B)) {
-      autonomous();
+    double pos = rotation.get_position() * 0.01; // 0.01 because centidegrees
+    double error = target - pos;
+    lady_brown.move(error * kP);
+
+    // -------------------- B to toggle diddy mech --------------------
+    if (master.get_digital(DIGITAL_B) && doinker_can_toggle) {
+      doinker_set = !doinker_set;
+      diddy_mech.set_value(doinker_set);
+      doinker_can_toggle = false;
     }
+    if (!master.get_digital(DIGITAL_B)) doinker_can_toggle = true;
 
     // // -------------------- R2 to toggle intake rise --------------------
     // if (master.get_digital(DIGITAL_R2) && intake_rise_can_toggle) {
@@ -248,10 +315,18 @@ void opcontrol() {
     // }
     // if (!master.get_digital(DIGITAL_DOWN)) sorter_can_toggle = true;
 
-    // c::optical_rgb_s_t color = optical_sensor.get_rgb();
-    // if (color.blue > 200) {
-    //   sorter.set_value(true);
-    // }
+    c::optical_rgb_s_t color = optical.get_rgb();
+    if (blue_sort && color.blue > 200) {
+      pre_sort_wait++;
+      if (pre_sort_wait > 5) {
+        intake.move(0);
+        sort_wait++;
+      }
+    }
+
+    if (master.get_digital(DIGITAL_DOWN)) {
+      autonomous();
+    }
 
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }

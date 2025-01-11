@@ -20,21 +20,21 @@ void default_constants() {
   // chassis.pid_swing_constants_set(6, 0, 65);
   chassis.pid_heading_constants_set(11, 0, 20);
   chassis.pid_drive_constants_set(35, 0, 100);
-  chassis.pid_turn_constants_set(3, 0, 25, 10);
+  chassis.pid_turn_constants_set(3, 0.03, 25, 7);
   chassis.pid_swing_constants_set(6, 0, 65);
 
   // chassis.pid_turn_exit_condition_set(80_ms, 3_deg, 250_ms, 7_deg, 500_ms, 500_ms);
   // chassis.pid_swing_exit_condition_set(80_ms, 3_deg, 250_ms, 7_deg, 500_ms, 500_ms);
   // chassis.pid_drive_exit_condition_set(80_ms, 1_in, 250_ms, 3_in, 500_ms, 500_ms);
-  chassis.pid_turn_exit_condition_set(1_ms, 4_deg, 500_ms, 7_deg, 750_ms, 750_ms);
-  chassis.pid_swing_exit_condition_set(80_ms, 3_deg, 250_ms, 7_deg, 500_ms, 500_ms);
-  chassis.pid_drive_exit_condition_set(1_ms, 1_in, 500_ms, 3_in, 750_ms, 750_ms);
+  chassis.pid_turn_exit_condition_set(1, 4, 500, 7, 750, 750);
+  chassis.pid_swing_exit_condition_set(1, 3, 500, 7, 750, 750);
+  chassis.pid_drive_exit_condition_set(1, 1, 500, 3, 750, 750);
 
-  chassis.pid_turn_chain_constant_set(3_deg);
-  chassis.pid_swing_chain_constant_set(5_deg);
-  chassis.pid_drive_chain_constant_set(3_in);
+  chassis.pid_turn_chain_constant_set(3);
+  chassis.pid_swing_chain_constant_set(3);
+  chassis.pid_drive_chain_constant_set(3);
 
-  chassis.slew_drive_constants_set(7_in, 80);
+  // chassis.slew_drive_constants_set(7, 80);
 }
 
 // reset all the sensors and set anything before the auton starts
@@ -63,22 +63,45 @@ void turn_for(double angle, int speed) {
   turn_to(angle, speed);
 }
 
+void move_to(double target, double kP) {
+  double pos, error;
+  double timer = 0;
+  while (error > 2.5 && timer < 300) {
+    double pos = rotation.get_position() * 0.01; // 0.01 because centidegrees
+    double error = target - pos;
+    lady_brown.move(error * kP);
+    timer++;
+    pros::delay(10);
+  }
+}
+
+void temp() {
+  presets();
+  default_constants();
+
+  // clamp1.set_value(true);
+  drive_for(-28, 100);
+  drive_for(-14, 30);
+}
+
 void red_right() {
   presets();
   default_constants();
 
   clamp1.set_value(true);
-  drive_for(-28, 100);
-  drive_for(-14, 30);
+  drive_for(-24, 100);
+  drive_for(-10, 30);
   clamp1.set_value(false);
+  delay(350);
   intake.move(-127);
   delay(750);
 
   turn_to(-90, 110);
-  drive_for(30, 127);
+  drive_for(25, 110);
+  delay(500);
   turn_to(90, 110);
-  drive_for(49, 127);
-  delay(1500);
+  drive_for(28, 127);
+  drive_for(15, 40);
   intake.move(0);
 }
 
@@ -87,28 +110,28 @@ void red_left() {
   default_constants();
 
   clamp1.set_value(true);
-  drive_for(-28, 100);
-  drive_for(-8, 30);
+  drive_for(-25, 100);
+  drive_for(-10, 30);
   clamp1.set_value(false);
+  delay(350);
   intake.move(-127);
   delay(750);
+  intake.move(0);
 
-  turn_to(95, 115);
-  drive_for(26, 100);
-  turn_to(165, 115);
-
-  drive_for(16, 127);
-  delay(400);
-  drive_for(-17, 127);
-  turn_to(190, 115);
-  drive_for(19, 127);
-  delay(400);
-
-  turn_to(180, 90);
-  drive_for(-17, 127);
-  turn_to(270, 115);
-  drive_for(34, 127);
-  delay(1000);
+  turn_to(135, 100);
+  intake.move(-127);
+  drive_for(15, 90);
+  // chassis.pid_swing_set(ez::RIGHT_SWING, 90, 70, 50);
+  // chassis.pid_wait();
+  turn_to(95, 90);
+  drive_for(19, 35);
+  delay(500);
+  turn_to(-20, 80);
+  drive_for(24, 110);
+  delay(750);
+  turn_to(-100, 120);
+  drive_for(28, 127);
+  drive_for(12, 50);
   intake.move(0);
 }
 
@@ -117,29 +140,28 @@ void blue_right() {
   default_constants();
 
   clamp1.set_value(true);
-  drive_for(-28, 100);
-  drive_for(-8, 30);
+  drive_for(-25, 100);
+  drive_for(-10, 30);
   clamp1.set_value(false);
+  delay(350);
   intake.move(-127);
   delay(750);
+  intake.move(0);
 
-  turn_to(-95, 115);
+  turn_to(-135, 100);
   intake.move(-127);
-  drive_for(25, 100);
-  turn_to(-165, 115);
-
-  drive_for(16, 127);
-  delay(400);
-  drive_for(-17, 127);
-  turn_to(-190, 115);
-  drive_for(19, 127);
-  delay(400);
-
-  turn_to(-180, 90);
-  drive_for(-17, 127);
-  turn_to(-270, 115);
-  drive_for(34, 127);
-  delay(1000);
+  drive_for(15, 90);
+  // chassis.pid_swing_set(ez::RIGHT_SWING, 90, 70, 50);
+  // chassis.pid_wait();
+  turn_to(-92.5, 90);
+  drive_for(19, 35);
+  delay(500);
+  turn_to(20, 80);
+  drive_for(24, 110);
+  delay(750);
+  turn_to(100, 120);
+  drive_for(28, 127);
+  drive_for(12, 50);
   intake.move(0);
 }
 
@@ -148,16 +170,18 @@ void blue_left() {
   default_constants();
 
   clamp1.set_value(true);
-  drive_for(-28, 100);
-  drive_for(-14, 30);
+  drive_for(-24, 100);
+  drive_for(-10, 30);
   clamp1.set_value(false);
+  delay(350);
   intake.move(-127);
   delay(750);
 
   turn_to(90, 110);
-  drive_for(30, 127);
+  drive_for(25, 110);
+  delay(500);
   turn_to(-90, 110);
-  drive_for(48, 127);
-  delay(1500);
+  drive_for(28, 127);
+  drive_for(15, 40);
   intake.move(0);
 }
