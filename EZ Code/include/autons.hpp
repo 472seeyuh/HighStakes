@@ -1,8 +1,6 @@
 #pragma once
 
-#include "EZ-Template/drive/drive.hpp"
-
-extern Drive chassis;
+void default_constants();
 
 // useful functions
 void presets();
@@ -17,6 +15,9 @@ void red_left();
 void blue_right();
 void blue_left();
 
+void goal_rush_red();
+void goal_rush_blue();
+
 void auton_skills();
 
 void solo_awp_red();
@@ -27,5 +28,3 @@ void drive_for(double distance, int speed);
 void turn_for(double angle, int speed);
 void turn_to(double angle, int speed);
 void move_to(double target, double kP);
-
-void default_constants();
