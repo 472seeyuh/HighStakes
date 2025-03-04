@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CMakeSettings">
+    <configurations>
+      <configuration PROFILE_NAME="Debug" ENABLED="true" CONFIG_NAME="Debug" />
+    </configurations>
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="27b488ae-a146-4c38-9fd0-0f46a0576657" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../../../EZ-Template@3.1.0/firmware/EZ-Template.a" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../EZ-Template@3.1.0/include/EZ-Template/PID.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../EZ-Template@3.1.0/include/EZ-Template/api.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../EZ-Template@3.1.0/include/EZ-Template/auton.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../EZ-Template@3.1.0/include/EZ-Template/auton_selector.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../EZ-Template@3.1.0/include/EZ-Template/drive/drive.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../EZ-Template@3.1.0/include/EZ-Template/piston.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../EZ-Template@3.1.0/include/EZ-Template/sdcard.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../EZ-Template@3.1.0/include/EZ-Template/slew.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../EZ-Template@3.1.0/include/EZ-Template/util.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../EZ-Template@3.1.0/template.pros" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../Makefile" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../common.mk" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../firmware/EZ-Template.a" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../firmware/libc.a" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../firmware/liblvgl.a" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../firmware/libm.a" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../firmware/libpros.a" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../firmware/okapilib.a" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../firmware/squiggles.mk" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../firmware/v5-common.ld" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../firmware/v5-hot.ld" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../firmware/v5.ld" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/EZ-Template/PID.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/EZ-Template/api.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/EZ-Template/auton.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/EZ-Template/auton_selector.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/EZ-Template/drive/drive.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/EZ-Template/piston.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/EZ-Template/sdcard.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/EZ-Template/slew.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/EZ-Template/util.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/api.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/autons.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/core/lv_disp.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/core/lv_event.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/core/lv_group.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/core/lv_indev.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/core/lv_indev_scroll.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/core/lv_obj.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/core/lv_obj_class.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/core/lv_obj_draw.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/core/lv_obj_pos.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/core/lv_obj_scroll.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/core/lv_obj_style.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/core/lv_obj_style_gen.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/core/lv_obj_tree.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/core/lv_refr.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/core/lv_theme.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/arm2d/lv_gpu_arm2d.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/lv_draw.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/lv_draw_arc.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/lv_draw_img.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/lv_draw_label.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/lv_draw_layer.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/lv_draw_line.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/lv_draw_mask.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/lv_draw_rect.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/lv_draw_transform.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/lv_draw_triangle.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/lv_img_buf.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/lv_img_cache.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/lv_img_decoder.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/nxp/lv_gpu_nxp.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/nxp/pxp/lv_draw_pxp_blend.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/nxp/pxp/lv_gpu_nxp_pxp.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/nxp/pxp/lv_gpu_nxp_pxp_osa.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/nxp/vglite/lv_draw_vglite_arc.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/nxp/vglite/lv_draw_vglite_blend.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/nxp/vglite/lv_draw_vglite_rect.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/nxp/vglite/lv_gpu_nxp_vglite.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/sdl/lv_draw_sdl.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/sdl/lv_draw_sdl_composite.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/sdl/lv_draw_sdl_img.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/sdl/lv_draw_sdl_layer.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/sdl/lv_draw_sdl_mask.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/sdl/lv_draw_sdl_priv.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/sdl/lv_draw_sdl_rect.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/sdl/lv_draw_sdl_stack_blur.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/sdl/lv_draw_sdl_texture_cache.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/sdl/lv_draw_sdl_utils.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/stm32_dma2d/lv_gpu_stm32_dma2d.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/sw/lv_draw_sw.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/sw/lv_draw_sw_blend.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/sw/lv_draw_sw_dither.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/sw/lv_draw_sw_gradient.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/draw/swm341_dma2d/lv_gpu_swm341_dma2d.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/layouts/flex/lv_flex.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/layouts/grid/lv_grid.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/layouts/lv_layouts.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/libs/bmp/lv_bmp.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/libs/ffmpeg/lv_ffmpeg.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/libs/freetype/lv_freetype.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/libs/fsdrv/lv_fsdrv.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/libs/gif/gifdec.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/libs/gif/lv_gif.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/libs/lv_libs.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/libs/png/lodepng.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/libs/png/lv_png.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/libs/qrcode/lv_qrcode.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/libs/qrcode/qrcodegen.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/libs/rlottie/lv_rlottie.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/libs/sjpg/lv_sjpg.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/libs/sjpg/tjpgd.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/libs/sjpg/tjpgdcnf.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/lv_extra.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/others/fragment/lv_fragment.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/others/gridnav/lv_gridnav.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/others/ime/lv_ime_pinyin.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/others/imgfont/lv_imgfont.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/others/lv_others.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/others/monkey/lv_monkey.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/others/msg/lv_msg.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/others/snapshot/lv_snapshot.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/themes/basic/lv_theme_basic.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/themes/default/lv_theme_default.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/themes/lv_themes.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/themes/mono/lv_theme_mono.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/widgets/animimg/lv_animimg.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/widgets/calendar/lv_calendar.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/widgets/calendar/lv_calendar_header_arrow.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/widgets/calendar/lv_calendar_header_dropdown.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/widgets/chart/lv_chart.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/widgets/colorwheel/lv_colorwheel.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/widgets/imgbtn/lv_imgbtn.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/widgets/keyboard/lv_keyboard.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/widgets/led/lv_led.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/widgets/list/lv_list.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/widgets/lv_widgets.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/widgets/menu/lv_menu.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/widgets/meter/lv_meter.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/widgets/msgbox/lv_msgbox.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/widgets/span/lv_span.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/widgets/spinbox/lv_spinbox.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/widgets/spinner/lv_spinner.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/widgets/tabview/lv_tabview.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/widgets/tileview/lv_tileview.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/extra/widgets/win/lv_win.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/font/lv_font.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/font/lv_font_fmt_txt.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/font/lv_font_loader.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/font/lv_symbol_def.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/hal/lv_hal.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/hal/lv_hal_disp.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/hal/lv_hal_indev.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/hal/lv_hal_tick.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/llemu.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/llemu.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/lv_api_map.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/lv_conf.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/lv_conf.old.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/lv_conf_checker.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/lv_conf_internal.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/lv_conf_kconfig.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/lvgl.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_anim.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_anim_timeline.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_area.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_assert.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_async.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_bidi.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_color.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_fs.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_gc.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_ll.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_log.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_lru.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_math.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_mem.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_printf.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_style.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_style_gen.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_templ.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_timer.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_tlsf.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_txt.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_txt_ap.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_types.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/misc/lv_utils.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/widgets/lv_arc.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/widgets/lv_bar.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/widgets/lv_btn.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/widgets/lv_btnmatrix.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/widgets/lv_canvas.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/widgets/lv_checkbox.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/widgets/lv_dropdown.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/widgets/lv_img.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/widgets/lv_label.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/widgets/lv_line.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/widgets/lv_objx_templ.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/widgets/lv_roller.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/widgets/lv_slider.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/widgets/lv_switch.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/widgets/lv_table.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/liblvgl/widgets/lv_textarea.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/main.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/chassis/controller/chassisController.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/chassis/controller/chassisControllerIntegrated.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/chassis/controller/chassisControllerPid.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/chassis/controller/chassisScales.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/chassis/controller/defaultOdomChassisController.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/chassis/controller/odomChassisController.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/chassis/model/chassisModel.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/chassis/model/hDriveModel.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/chassis/model/readOnlyChassisModel.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/chassis/model/skidSteerModel.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/chassis/model/threeEncoderSkidSteerModel.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/chassis/model/threeEncoderXDriveModel.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/chassis/model/xDriveModel.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/async/asyncController.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/async/asyncLinearMotionProfileController.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/async/asyncMotionProfileController.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/async/asyncPosIntegratedController.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/async/asyncPosPidController.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/async/asyncPositionController.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/async/asyncVelIntegratedController.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/async/asyncVelPidController.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/async/asyncVelocityController.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/async/asyncWrapper.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/closedLoopController.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/controllerInput.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/controllerOutput.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/iterative/iterativeController.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/iterative/iterativeMotorVelocityController.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/iterative/iterativePosPidController.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/iterative/iterativePositionController.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/iterative/iterativeVelPidController.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/iterative/iterativeVelocityController.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/offsettableControllerInput.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/util/controllerRunner.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/util/flywheelSimulator.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/util/pathfinderUtil.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/util/pidTuner.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/control/util/settledUtil.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/coreProsAPI.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/device/button/abstractButton.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/device/button/buttonBase.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/device/motor/abstractMotor.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/device/rotarysensor/continuousRotarySensor.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/device/rotarysensor/rotarySensor.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/filter/averageFilter.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/filter/composableFilter.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/filter/demaFilter.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/filter/ekfFilter.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/filter/emaFilter.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/filter/filter.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/filter/filteredControllerInput.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/filter/medianFilter.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/filter/passthroughFilter.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/filter/velMath.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/odometry/odomMath.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/odometry/odomState.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/odometry/odometry.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/odometry/point.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/odometry/stateMode.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/odometry/threeEncoderOdometry.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/odometry/twoEncoderOdometry.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/units/QAcceleration.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/units/QAngle.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/units/QAngularAcceleration.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/units/QAngularJerk.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/units/QAngularSpeed.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/units/QArea.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/units/QForce.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/units/QFrequency.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/units/QJerk.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/units/QLength.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/units/QMass.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/units/QPressure.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/units/QSpeed.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/units/QTime.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/units/QTorque.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/units/QVolume.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/units/RQuantity.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/units/RQuantityName.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/util/abstractRate.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/util/abstractTimer.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/util/logging.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/util/mathUtil.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/util/supplier.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/api/util/timeUtil.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/chassis/controller/chassisControllerBuilder.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/control/async/asyncMotionProfileControllerBuilder.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/control/async/asyncPosControllerBuilder.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/control/async/asyncVelControllerBuilder.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/control/iterative/iterativeControllerFactory.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/control/util/controllerRunnerFactory.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/control/util/pidTunerFactory.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/device/adiUltrasonic.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/device/button/adiButton.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/device/button/controllerButton.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/device/controller.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/device/controllerUtil.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/device/distanceSensor.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/device/motor/adiMotor.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/device/motor/motor.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/device/motor/motorGroup.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/device/opticalSensor.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/device/rotarysensor/IMU.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/device/rotarysensor/adiEncoder.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/device/rotarysensor/adiGyro.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/device/rotarysensor/integratedEncoder.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/device/rotarysensor/potentiometer.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/device/rotarysensor/rotationSensor.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/filter/velMathFactory.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/util/configurableTimeUtilFactory.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/util/rate.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/util/timeUtilFactory.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/impl/util/timer.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/squiggles/constraints.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/squiggles/geometry/controlvector.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/squiggles/geometry/pose.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/squiggles/geometry/profilepoint.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/squiggles/io.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/squiggles/math/quinticpolynomial.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/squiggles/math/utils.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/squiggles/physicalmodel/passthroughmodel.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/squiggles/physicalmodel/physicalmodel.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/squiggles/physicalmodel/tankmodel.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/squiggles/spline.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/okapi/squiggles/squiggles.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/abstract_motor.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/adi.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/adi.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/apix.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/colors.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/colors.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/device.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/device.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/distance.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/distance.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/error.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/ext_adi.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/gps.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/gps.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/imu.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/imu.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/link.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/link.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/llemu.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/llemu.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/misc.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/misc.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/motor_group.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/motors.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/motors.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/optical.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/optical.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/rotation.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/rotation.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/rtos.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/rtos.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/screen.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/screen.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/serial.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/serial.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/vision.h" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/pros/vision.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../include/subsystems.hpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../project.pros" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../src/autons.cpp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../src/main.cpp" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../../.." />
+  </component>
+  <component name="ProjectApplicationVersion">
+    <option name="ide" value="CLion" />
+    <option name="majorVersion" value="2024" />
+    <option name="minorVersion" value="1.4" />
+    <option name="productBranch" value="Classic" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 4
+}]]></component>
+  <component name="ProjectId" id="2tq9H48AeYYtaYanq2tE9fYYYPF" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.RadMigrateCodeStyle": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "cf.advertisement.text.has.clang-format": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "git-widget-placeholder": "main",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="27b488ae-a146-4c38-9fd0-0f46a0576657" name="Changes" comment="" />
+      <created>1741068647452</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1741068647452</updated>
+      <workItem from="1741068649026" duration="12000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
