@@ -19,9 +19,9 @@ pros::Rotation horizontalEnc(-17);
 // vertical tracking wheel encoder. Rotation sensor, port 11, reversed
 pros::Rotation verticalEnc(-12);
 // horizontal tracking wheel. 2.75" diameter, 5.75" offset, back of the robot (negative)
-lemlib::TrackingWheel horizontal(&horizontalEnc, lemlib::Omniwheel::NEW_275, -2);
+lemlib::TrackingWheel horizontal(&horizontalEnc, 2, -1.75);
 // vertical tracking wheel. 2.75" diameter, 2.5" offset, left of the robot (negative)
-lemlib::TrackingWheel vertical(&verticalEnc, lemlib::Omniwheel::NEW_275, -2.5);
+lemlib::TrackingWheel vertical(&verticalEnc, 2, 1);
 
 // drivetrain settings
 lemlib::Drivetrain drivetrain(&leftMotors, // left motor group
@@ -33,9 +33,9 @@ lemlib::Drivetrain drivetrain(&leftMotors, // left motor group
 );
 
 // lateral motion controller
-lemlib::ControllerSettings linearController(25, // proportional gain (kP)
+lemlib::ControllerSettings linearController(10, // proportional gain (kP)
                                             0, // integral gain (kI)
-                                            175, // derivative gain (kD)
+                                            45, // derivative gain (kD)
                                             3, // anti windup
                                             1, // small error range, in inches
                                             100, // small error range timeout, in milliseconds
@@ -45,11 +45,11 @@ lemlib::ControllerSettings linearController(25, // proportional gain (kP)
 );
 
 // angular motion controller
-lemlib::ControllerSettings angularController(3, // proportional gain (kP)
+lemlib::ControllerSettings angularController(4, // proportional gain (kP)
                                              0, // integral gain (kI)
-                                             23, // derivative gain (kD)
+                                             31, // derivative gain (kD)
                                              3, // anti windup
-                                             1, // small error range, in degrees
+                                             2, // small error range, in degrees
                                              100, // small error range timeout, in milliseconds
                                              3, // large error range, in degrees
                                              500, // large error range timeout, in milliseconds
@@ -66,7 +66,7 @@ lemlib::ControllerSettings angularController(3, // proportional gain (kP)
 // 0 // maximum acceleration (slew)
 
 // sensors for odometry
-lemlib::OdomSensors sensors(nullptr, // vertical tracking wheel
+lemlib::OdomSensors sensors(&vertical, // vertical tracking wheel
                             nullptr, // vertical tracking wheel 2, set to nullptr as we don't have a second one
                             &horizontal, // horizontal tracking wheel
                             nullptr, // horizontal tracking wheel 2, set to nullptr as we don't have a second one
@@ -97,6 +97,9 @@ lemlib::Chassis chassis(drivetrain, linearController, angularController, sensors
 void initialize() {
     pros::lcd::initialize(); // initialize brain screen
     chassis.calibrate(); // calibrate sensors
+
+    optical.set_led_pwm(100);
+    optical.set_integration_time(1);
 
     // the default rate is 50. however, if you need to change the rate, you
     // can do the following.
@@ -135,19 +138,19 @@ void competition_initialize() {}
 // this needs to be put outside a function
 ASSET(example_txt); // '.' replaced with "_" to make c++ happy
 
-void move_lady_brown(double target, double kP) {
-    lady_brown.set_brake_mode(MOTOR_BRAKE_HOLD);
-    int counter = 0;
-    while (true) {
-        double pos = rotation.get_position() * 0.01; // 0.01 because centidegrees
-        double error = target - pos;
-        if (abs(error) < 3 || counter > 30) break;
-        lady_brown.move(error * kP);
-        counter++;
-        pros::delay(20);
-    }
-    lady_brown.move(1);
-}
+// void move_lady_brown(double target, double kP) {
+//     lady_brown.set_brake_mode(MOTOR_BRAKE_BRAKE);
+//     int counter = 0;
+//     while (true) {
+//         double pos = rotation.get_position() * 0.01; // 0.01 because centidegrees
+//         double error = target - pos;
+//         if (abs(error) < 2 || counter > 30) break;
+//         lady_brown.move(error * kP);
+//         counter++;
+//         pros::delay(20);
+//     }
+//     lady_brown.move(1);
+// }
 
 void color_sort_blue() {
     while (true) {
@@ -183,7 +186,7 @@ void monitor_intake_stall() {
             can_move = false;
         }
         if (velocity > 50) can_move = true;
-        pros::delay(5);
+        pros::delay(15);
     }
 }
 
@@ -233,227 +236,173 @@ void print_position() {
     }
 }
 
-/**
- * Runs during auto
- *
- * This is an example autonomous routine which demonstrates a lot of the features LemLib has to offer
- */
-void autonomous() {
-    chassis.setPose(0, 0, 180);
+double target = 0;
+double kP = 2.0;
+void move_lady_brown() {
+    while (true) {
+        double pos = rotation.get_position() * 0.01; // 0.01 because centidegrees
+        double error = target - pos;
+        lady_brown.move(error * kP);
+        delay(10);
+    }
+}
 
-    chassis.setPose(-60, 0, 270);
+void skills_auto() {
     rotation.reset_position();
+    optical.set_led_pwm(100);
+    optical.set_integration_time(3);
     lady_brown_left.set_brake_mode(MOTOR_BRAKE_HOLD);
     lady_brown_right.set_brake_mode(MOTOR_BRAKE_HOLD);
     lady_brown.set_brake_mode(MOTOR_BRAKE_HOLD);
 
     pros::Task position(print_position);
     pros::Task intake_stall(monitor_intake_stall);
+    pros::Task color_sort(color_sort_blue);
+    pros::Task lb_movement(move_lady_brown);
 
-    move_lady_brown(150, 2.0);
-    move_lady_brown(3, 2.0);
-    chassis.moveToPoint(-49, 0, 550, {.forwards=false});
+    chassis.setPose(-61.5, 0, 270); // skills auto
+
+    target = 150;
+    delay(500);
+    target = 5;
+    chassis.moveToPoint(-48, 0, 650, {.forwards=false});
     chassis.waitUntilDone();
     clamp1.set_value(true);
 
-    chassis.turnToHeading(180, 550);
+    chassis.turnToHeading(180, 650);
 
-    chassis.moveToPoint(-47, 26, 900, {.forwards=false, .maxSpeed=110});
-    delay(650);
+    chassis.moveToPoint(-48, 28, 950, {.forwards=false, .maxSpeed=60});
+    delay(750);
     clamp1.set_value(false);
     chassis.waitUntilDone();
 
-    chassis.moveToPoint(-48, 16, 700);
+    chassis.turnToPoint(-24, 24, 550);
+    chassis.moveToPoint(-24, 24, 800);
     intake.move(-127);
-    chassis.turnToPoint(28, 49, 550);
+    chassis.moveToPoint(-30, 24, 500, {.forwards=false});
 
+    // go rlly far
+    chassis.turnToHeading(45, 300);
+    chassis.moveToPoint(27, 48, 2000);
+    delay(1000);
+    target = 22;
+    chassis.waitUntilDone();
+
+    // back up to wall stake
+    chassis.moveToPoint(0, 40, 1000, {.forwards=false});
     intake.move(-127);
-    chassis.moveToPoint(28, 45, 2000);
-    delay(1500);
-    move_lady_brown(20, 1.5);
-    chassis.waitUntilDone();
+    chassis.turnToPoint(0, 63, 600);
+    intake.move_absolute(intake.get_position() + 40, 60);
+    target = 90;
+    intake.move(0);
 
-    chassis.moveToPoint(5, 40, 1000, {.forwards=false});
-    chassis.waitUntilDone();
-
-    move_lady_brown(85, 2.0);
-    chassis.turnToPoint(5, 60, 500); 
-    chassis.waitUntilDone();
-
+    // do the wall stake
+    chassis.moveToPoint(0, 63, 1250, {.maxSpeed=60});
     intake.move(-127);
-    chassis.moveToPoint(5, 60, 1350, {.maxSpeed=60});
+    delay(800);
+    intake.move(0);
     chassis.waitUntilDone();
+    target = 150;
+    delay(500);
 
+    // reverse
+    chassis.moveToPoint(0, 48, 800, {.forwards=false});
     intake.move(-127);
-    move_lady_brown(160, 2.0);
+    chassis.turnToPoint(-60, 48, 550);
+    target = 5;
+
+    chassis.moveToPoint(-60, 48, 2000, {.maxSpeed=60});
     intake.move(-127);
-    chassis.moveToPoint(5, 46, 700, {.forwards=false});
-
-    intake.move(-127);
-    chassis.turnToHeading(270, 600);
-    chassis.waitUntilDone();
-
-    chassis.moveToPoint(-54, 48, 1750, {.maxSpeed=90});
-    move_lady_brown(3, 2.0);
-    chassis.waitUntilDone();
-
-    chassis.turnToPoint(-49, 60, 600);
-    chassis.moveToPoint(-49, 60, 750);
-
-    intake.move(-127);
-    chassis.moveToPoint(-52, 56, 750, {.forwards=false});
-    chassis.waitUntilDone();
-
-    chassis.turnToHeading(135, 500);
-    chassis.waitUntilDone();
+    chassis.turnToPoint(-48, 60, 800);
+    chassis.moveToPoint(-48, 60, 750);
+    chassis.turnToPoint(48, 48, 500, {}, false);
     clamp1.set_value(true);
+    chassis.moveToPoint(-60, 64, 500, {.forwards=false});
+    intake.move(70);
 
+    // rotate RAHHHHHHHHHHH
+    chassis.moveToPoint(36, 48, 1350);
     intake.move(-127);
-    chassis.moveToPoint(-59, 59, 500, {.forwards=false});
+    chassis.moveToPoint(48, 48, 1000, {.maxSpeed=70});
+    target = 23;
     chassis.waitUntilDone();
+    delay(200);
 
-    // parte dos
-
-    chassis.turnToPoint(36, 48, 400);
-    chassis.moveToPoint(36, 48, 1750);
-    intake.move(-127);
-    chassis.waitUntilDone();
-    chassis.moveToPoint(44, 48, 1000, {.maxSpeed=70});
-    move_lady_brown(20, 2.0);
-    chassis.waitUntilDone();
-
-    chassis.turnToHeading(345, 600);
-    chassis.moveToPoint(56, 16, 1100, {.forwards=false, .maxSpeed=70});
-    delay(850);
+    chassis.turnToHeading(330, 700);
+    chassis.moveToPoint(59, 24, 1250, {.forwards=false, .maxSpeed=60});
+    delay(1000);
     clamp1.set_value(false);
-    chassis.waitUntilDone();
-
-    chassis.moveToPoint(46, 26, 500);
-
-    chassis.turnToPoint(63, 66, 500);
+    chassis.turnToPoint(60, 60, 500);
     diddy_mech1.set_value(true);
-    chassis.waitUntilDone();
+    chassis.moveToPoint(60, 60, 1000, {.maxSpeed=70});
+    chassis.turnToPoint(48, 36, 1750, {.direction=AngularDirection::CCW_COUNTERCLOCKWISE, .maxSpeed=60}, false);
+    delay(1250);
+    diddy_mech1.set_value(false);
+    clamp1.set_value(true);
+    chassis.moveToPoint(60, 60, 500, {.forwards=false, .maxSpeed=70});
+    chassis.moveToPoint(48, 36, 850);
+    chassis.turnToHeading(0, 750);
+    chassis.moveToPoint(44, 0, 1500, {.forwards=false, .maxSpeed=60}, false);
+    
+    // set pose IMPORTANTE
+    chassis.setPose(48, 0, chassis.getPose().theta);
 
-    chassis.moveToPoint(63, 66, 1000);
-    chassis.turnToHeading(235, 1000, {.direction=AngularDirection::CCW_COUNTERCLOCKWISE});
+    clamp1.set_value(false);
+    delay(200);
+
+    chassis.turnToPoint(70, 0, 550);
+    intake.move(-127);
+    chassis.moveToPoint(70, 0, 750, {.maxSpeed=70});
+    intake.move(-127);
+    chassis.moveToPoint(53, 0, 750, {.forwards=false});
+    intake.move_absolute(intake.get_position() + 40, 60);
+    target = 200;
     chassis.waitUntilDone();
+    delay(500);
+    
+    // part 3 get the 2nd stack
+    chassis.moveToPoint(48, 0, 650, {.forwards=false});
+    chassis.turnToPoint(24, 24, 850);
+    target = 5;
+
+    chassis.moveToPoint(24, 24, 1000);
+}
+
+void blue_left() {
+    chassis.setPose(52, 24, 90);
 
     clamp1.set_value(true);
-    diddy_mech1.set_value(false);
-    // chassis.turnToHeading(225, 300);
-    chassis.moveToPoint(58, 52, 1000, {.forwards=false});
+    chassis.moveToPoint(22, 24, 1000, {.forwards=false, .maxSpeed=70});
+    chassis.waitUntilDone();
+    clamp1.set_value(false);
+    delay(200);
 
+    chassis.turnToHeading(300, 750);
+    intake.move(-127);
+    chassis.moveToPoint(0, 40, 1200, {.maxSpeed=100});
+    chassis.moveToPoint(0, 56, 1500, {.maxSpeed=100});
+}
 
+/**
+ * Runs during auto
+ *
+ * This is an example autonomous routine which demonstrates a lot of the features LemLib has to offer
+ */
+void autonomous() {
+    rotation.reset_position();
+    optical.set_led_pwm(100);
+    optical.set_integration_time(3);
+    lady_brown_left.set_brake_mode(MOTOR_BRAKE_HOLD);
+    lady_brown_right.set_brake_mode(MOTOR_BRAKE_HOLD);
+    lady_brown.set_brake_mode(MOTOR_BRAKE_HOLD);
 
+    pros::Task position(print_position);
+    pros::Task intake_stall(monitor_intake_stall);
+    pros::Task color_sort(color_sort_blue);
+    pros::Task lb_movement(move_lady_brown);
 
-
-
-
-
-    // chassis.moveToPoint(48, 48, 600);
-
-    // chassis.turnToHeading(0, 650);
-    // chassis.moveToPoint(44, -8, 2500, {.forwards=false, .maxSpeed=100});
-    // delay(2000);
-    // clamp1.set_value(false);
-    // intake.move(-127);
-    // chassis.waitUntilDone();
-
-    // chassis.turnToPoint(60, 0, 750);
-    // chassis.moveToPoint(48, 0, 1000, {.maxSpeed=70});
-
-    // move_lady_brown(210, 2.0);
-
-    // part 2
-    // chassis.turnToHeading(0, 750);
-    // chassis.waitUntilDone();
-
-    // chassis.moveToPoint(-48, -24, 2000, {.forwards=false});
-    // delay(1500);
-    // clamp1.set_value(false);
-
-
-    // chassis.moveToPose(24, 48, 90, 3000, {.lead=0.35, .minSpeed=70});
-    // delay(1250);
-    // move_lady_brown(18, 1.5);
-    // chassis.waitUntilDone();
-
-    // chassis.moveToPoint(12, 42, 2000);
-    // chassis.waitUntilDone();
-
-    // move_lady_brown(70, 1.5);
-    // chassis.turnToHeading(0, 500);
-    // chassis.waitUntilDone();
-
-    // intake.move(-127);
-    // chassis.moveToPoint(6, 64, 2500, {.maxSpeed=60});
-    // chassis.waitUntilDone();
-    // move_lady_brown(150, 2.5);
-
-    // chassis.moveToPoint(6, 42, 750);
-    // chassis.waitUntilDone();
-
-    // chassis.turnToHeading(270, 500);
-    // chassis.waitUntilDone();
-
-    // chassis.moveToPoint(-60, 42, 1500);
-    // chassis.waitUntilDone();
-    // chassis.moveToPose(-48, 24, 180, 3000, {.forwards = false, .lead = 0.25, .minSpeed = 20});
-    // chassis.waitUntilDone();
-    // chassis.moveToPoint(-48, 26, 600, {.forwards = false});
-    // pros::delay(200);
-    // clamp1.set_value(0);
-    // chassis.waitUntilDone();
-
-    // chassis.turnToHeading(90, 750);
-    // chassis.waitUntilDone();
-    // intake.move(-127);
-
-    // chassis.moveToPoint(-4, 26, 750);
-    // chassis.waitUntilDone();
-    // chassis.moveToPoint(-18, 26, 750, {.forwards=false});
-    // chassis.waitUntilDone();
-
-    // chassis.turnToHeading(60, 400);
-    // chassis.waitUntilDone();
-
-    // chassis.moveToPose(48, 49, 85, 4000, {.lead=0.5, .minSpeed=127});
-    // chassis.waitUntilDone();
-    // move_lady_brown(18, 1.5);
-
-    // chassis.turnToHeading(255, 700);
-    // chassis.waitUntilDone();
-
-    // chassis.moveToPoint(8, 42.5, 1000);
-    // chassis.waitUntilDone();
-    // move_lady_brown(75, 2.0);
-
-    // chassis.turnToHeading(0, 400);
-    // chassis.waitUntilDone();
-    // intake.move(-127);
-
-    // chassis.moveToPoint(8, 75, 1250, {.maxSpeed=65});
-    // chassis.waitUntilDone();
-    // delay(100);
-    // move_lady_brown(190, 2.0);
-
-    // intake.move(-127);
-    // chassis.moveToPoint(8, 55, 750, {.forwards=false});
-    // chassis.waitUntilDone();
-    // move_lady_brown(3, 2.0);
-
-    // intake.move(-127);
-    // chassis.turnToHeading(270, 500);
-    // chassis.waitUntilDone();
-
-    // chassis.moveToPose(-60, 55, 250, 2000, {.maxSpeed=90, .minSpeed=70});
-
-    // chassis.turnToHeading(0, 700);
-    // chassis.waitUntilDone();
-
-    // chassis.moveToPoint(6, 45, 750);
-    // chassis.waitUntilDone();
-    // move_lady_brown(150, 2.0);
+    chassis.setPose(-60, 24, 270);
+    
 
     // Move to x: 20 and y: 15, and face heading 90. Timeout set to 4000 ms
     // chassis.moveToPose(20, 15, 90, 4000);
@@ -501,33 +450,20 @@ void opcontrol() {
     RDC.set_brake_mode(MOTOR_BRAKE_COAST);
 
     bool intake_forward_set = true;
-    bool intake_forward_can_toggle = true;
 
     bool intake_backward_set = true;
-    bool intake_backward_can_toggle = true;
 
     bool clamp_set = false;
-    bool clamp_can_toggle = true;
 
     bool doinker_set1 = false;
-    bool doinker_can_toggle1 = true;
 
     bool doinker_set2 = false;
-    bool doinker_can_toggle2 = true;
-
-    bool redirect_set = true;
-    bool redirect_can_toggle = true;
 
     bool distance_sensor_toggle = false;
-    bool distance_sensor_can_toggle = true;
     bool set_to_false = false;
     int distance_sensor_increment = 100;
 
-    bool sorter_set = false; // false to sort blue, vice versa
-    bool sorter_can_toggle = true;
-
     double pos, error, target = 5, kP = 2.0;
-    bool move_can_toggle = true;
     bool score_set = true;
     int alliance_score_set = 2; // 1 is default, 2 is aligning, 3 is score
     bool reset = true;
@@ -535,12 +471,8 @@ void opcontrol() {
 
     rotation.reset_position();
     optical.set_led_pwm(100);
-    optical.set_integration_time(3);
+    optical.set_integration_time(1);
 
-    bool blue_sort = true;
-    bool sort_can_toggle = true;
-    bool in_wait = false;
-    int sort_wait = 0;
     // loop to continuously update motors
     while (true) {
         // get joystick positions
@@ -563,106 +495,87 @@ void opcontrol() {
         }
 
         // -------------------- L1 to stop/spin intake backward --------------------
-        if (controller.get_digital(DIGITAL_L1) && intake_backward_can_toggle) {
+        if (controller.get_digital_new_press(DIGITAL_L1)) {
             if (intake_backward_set) {
                 if (!sortingyn) { intake.move(-127); }
             } else {
                 if (!sortingyn) { intake.move(0); }
             }
             intake_backward_set = !intake_backward_set;
-            intake_backward_can_toggle = false;
         }
-        if (!controller.get_digital(DIGITAL_L1)) intake_backward_can_toggle = true;
 
         // -------------------- L2 to stop/spin intake forward --------------------
-        if (controller.get_digital(DIGITAL_L2) && intake_forward_can_toggle) {
+        if (controller.get_digital_new_press(DIGITAL_L2)) {
             if (intake_forward_set) {
                 if (!sortingyn) { intake.move(127); }
             } else {
                 if (!sortingyn) { intake.move(0); }
             }
             intake_forward_set = !intake_forward_set;
-            intake_forward_can_toggle = false;
         }
-        if (!controller.get_digital(DIGITAL_L2)) intake_forward_can_toggle = true;
 
         // -------------------- R1 to toggle the clamp --------------------
-        if (controller.get_digital(DIGITAL_R1) && clamp_can_toggle) {
+        if (controller.get_digital_new_press(DIGITAL_R1)) {
             clamp_set = !clamp_set;
             clamp1.set_value(clamp_set);
-            clamp_can_toggle = false;
         }
-        if (!controller.get_digital(DIGITAL_R1)) clamp_can_toggle = true;
 
         // -------------------- B to toggle doinker --------------------
-        if (controller.get_digital(DIGITAL_B) && doinker_can_toggle1) {
+        if (controller.get_digital_new_press(DIGITAL_B)) {
             doinker_set1 = !doinker_set1;
             diddy_mech1.set_value(doinker_set1);
-            doinker_can_toggle1 = false;
         }
-        if (!controller.get_digital(DIGITAL_B)) doinker_can_toggle1 = true;
 
         // -------------------- X to toggle doinker --------------------
-        if (controller.get_digital(DIGITAL_X) && doinker_can_toggle2) {
+        if (controller.get_digital_new_press(DIGITAL_X)) {
             doinker_set2 = !doinker_set2;
             diddy_mech2.set_value(doinker_set2);
-            doinker_can_toggle2 = false;
         }
-        if (!controller.get_digital(DIGITAL_X)) doinker_can_toggle2 = true;
 
         // -------------------- toggle lady brown positions --------------------
-        if (move_can_toggle) {
-            if (controller.get_digital(DIGITAL_A)) {
-                if (prime_set == 1) {
-                    target = 0;
-                    prime_set = 2;
-                    kP = 2.0;
-                } else if (prime_set == 2) {
-                    target = 18.5;
-                    prime_set = 3;
-                    kP = 2.0;
-                } else if (prime_set == 3) {
-                    target = 36;
-                    prime_set = 1;
-                    kP = 2.0;
-                }
-                alliance_score_set = 2;
-                score_set = true;
-                move_can_toggle = false;
-            } else if (controller.get_digital(DIGITAL_R2)) {
-                if (score_set) {
-                    target = 160;
-                    kP = 2.0;
-                } else {
-                    target = 0;
-                    kP = 1.5;
-                }
+        if (controller.get_digital_new_press(DIGITAL_A)) {
+            if (prime_set == 1) {
+                target = 0;
                 prime_set = 2;
-                score_set = !score_set;
-                alliance_score_set = 3;
-                move_can_toggle = false;
-            } else if (controller.get_digital(DIGITAL_Y)) {
-                if (alliance_score_set == 1) {
-                    target = 0;
-                    alliance_score_set = 2;
-                    kP = 1.5;
-                } else if (alliance_score_set == 2) {
-                    target = 150;
-                    alliance_score_set = 3;
-                    kP = 0.5;
-                } else if (alliance_score_set == 3) {
-                    target = 230;
-                    alliance_score_set = 1;
-                    kP = 1.5;
-                }
-                score_set = true;
-                prime_set = 2;
-                move_can_toggle = false;
+                kP = 2.0;
+            } else if (prime_set == 2) {
+                target = 18.5;
+                prime_set = 3;
+                kP = 2.0;
+            } else if (prime_set == 3) {
+                target = 36;
+                prime_set = 1;
+                kP = 2.0;
             }
-        }
-        if (!controller.get_digital(DIGITAL_A) && !controller.get_digital(DIGITAL_R2) &&
-            !controller.get_digital(DIGITAL_Y)) {
-            move_can_toggle = true;
+            alliance_score_set = 2;
+            score_set = true;
+        } else if (controller.get_digital_new_press(DIGITAL_R2)) {
+            if (score_set) {
+                target = 160;
+                kP = 2.0;
+            } else {
+                target = 0;
+                kP = 1.5;
+            }
+            prime_set = 2;
+            score_set = !score_set;
+            alliance_score_set = 3;
+        } else if (controller.get_digital_new_press(DIGITAL_Y)) {
+            if (alliance_score_set == 1) {
+                target = 0;
+                alliance_score_set = 2;
+                kP = 1.5;
+            } else if (alliance_score_set == 2) {
+                target = 150;
+                alliance_score_set = 3;
+                kP = 0.5;
+            } else if (alliance_score_set == 3) {
+                target = 230;
+                alliance_score_set = 1;
+                kP = 1.5;
+            }
+            score_set = true;
+            prime_set = 2;
         }
 
         double pos = rotation.get_position() * 0.01; // 0.01 because centidegrees
