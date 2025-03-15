@@ -22,3 +22,5 @@ inline ADIDigitalOut diddy_mech2('F');
 inline Imu inertial(16);
 inline Rotation rotation(14);
 inline Optical optical(11);
+inline Distance distance_left(15);
+inline Distance distance_back(21);
